@@ -1,0 +1,117 @@
+{
+  "title_name": "2D_Landmark_Radial_Azimuthal",
+  "parent_results_dir": "./test/2D_Landmark/results",
+  "RESTART": false,
+  "dt": 1.5e-11,
+  "max_t": 15.0e-6,
+  "PDIMS": 2,
+  "VDIMS": 3,
+  "Domain": {
+    "global_periodic_id": [0, 1],
+    "min_domain": [0.0, 0.0, 0.0],
+    "max_domain": [3.5e-2, 3.5e-2, 2.0],
+    "rs": [8, 8, 1],
+    "Nc": [120, 120, 1],
+    "FIELD_TYPE": "Float64",
+    "fields": ["efx", "efy", "efz", "bfx"]
+  },
+  "External_fields": [
+    {
+      "name": "bfx",
+      "field_value": 0.02
+    },
+    {
+      "name": "efz",
+      "field_value": 10000.0
+    }
+  ],
+  "Poisson_solver": {
+    "solver_type": "HYPRE",
+    "electric_field_scheme": "momentum_conserving",
+    "global_poisson_bc_id": [0, 0, 1, 1]
+  },
+  "Particles": [
+    {
+      "name": "electron",
+      "bc_id": [0, 0, 1, 1, -3, -3],
+      "pos_type": "Float64",
+      "vel_type": "Float64",
+      "m": 9.10938356e-31,
+      "q": -1.602176634e-19,
+      "n0": 5.0e16,
+      "Temp_eV": 10.0,
+      "push_subcycle": 1,
+      "pusher": "boris",
+      "npc_init": 150,
+      "scatter": "s1",
+      "fields": ["efx", "efy", "efz", "bfx"],
+      "gef": "mc",
+      "gbf": "mc",
+      "sorted": false
+    },
+    {
+      "name": "ion",
+      "bc_id": [0, 0, 1, 1, -3, -3],
+      "pos_type": "Float64",
+      "vel_type": "Float64",
+      "m": 2.18e-25,
+      "q": 1.602176634e-19,
+      "n0": 5.0e16,
+      "Temp_eV": 0.5,
+      "push_subcycle": 1,
+      "pusher": "es",
+      "npc_init": 150,
+      "scatter": "s1",
+      "fields": ["efx", "efy", "efz"],
+      "gef": "mc",
+      "gbf": "mc",
+      "sorted": false
+    }
+  ],
+  "Particles_init": [
+    {
+      "init_type": "quasi_neutral",
+      "particles": ["electron", "ion"]
+    }
+  ],
+  "Particles_inject": [
+    {
+      "name": "ionization_source",
+      "particles": ["electron", "ion"], 
+      "Temp_eV": [10.0, 0.5],
+      "Vel_sample": "maxwellian",
+      "source": 7.978e18,
+      "min_pos_inject": [0.09e-2, 0.0, 1.0],
+      "max_pos_inject": [1.19e-2, 1.28e-2, 1.0],
+      "Pos_sample": ["profile1", "uniform", "uniform"],
+      "inject_subcycle": 1
+    }
+  ],
+  "ts_backup": 1000,
+  "Diagnostic": [
+    {
+      "type": "macro_density",
+      "ts_sub_av_macro": 2,
+      "ts_av_macro": 1000,
+      "t_phys_extracts": [0.5e-6, 12.0e-6, 15.0e-6],
+      "ts_extracts": [1000, 25000, 1000],
+      "export": [
+        {
+          "type": "Particle",
+          "name": "electron",
+          "items": ["first_moment", "moment_tensor"]
+        },
+        {
+          "type": "Particle",
+          "name": "ion",
+          "items": ["first_moment"]
+        }
+      ]
+    },
+    {
+        "type": "macro_total",
+        "Num_samples": 3000
+    }
+  ],
+  "verbose": true
+}
