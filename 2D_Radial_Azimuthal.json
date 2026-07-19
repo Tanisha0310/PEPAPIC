@@ -9,11 +9,11 @@
   "Domain": {
     "global_periodic_id": [0, 1],
     "min_domain": [0.0, 0.0, 0.0],
-    "max_domain": [3.5e-2, 3.5e-2, 2.0],
+    "max_domain": [3.5e-2, 0.5e-2, 2.0],
     "rs": [8, 8, 1],
     "Nc": [120, 120, 1],
     "FIELD_TYPE": "Float64",
-    "fields": ["efx", "efy", "efz", "bfx"]
+    "fields": ["efx", "efy", "efz", "bfy"]
   },
   "External_fields": [
     {
@@ -38,13 +38,13 @@
       "vel_type": "Float64",
       "m": 9.10938356e-31,
       "q": -1.602176634e-19,
-      "n0": 5.0e16,
-      "Temp_eV": 10.0,
+      "n0": 2.0e20,
+      "Temp_eV": 5.0,
       "push_subcycle": 1,
       "pusher": "boris",
       "npc_init": 150,
       "scatter": "s1",
-      "fields": ["efx", "efy", "efz", "bfx"],
+      "fields": ["efx", "efy", "efz", "bfy"],
       "gef": "mc",
       "gbf": "mc",
       "sorted": false
@@ -56,8 +56,8 @@
       "vel_type": "Float64",
       "m": 2.18e-25,
       "q": 1.602176634e-19,
-      "n0": 5.0e16,
-      "Temp_eV": 0.5,
+      "n0": 2.0e20,
+      "Temp_eV": 0.1,
       "push_subcycle": 1,
       "pusher": "es",
       "npc_init": 150,
