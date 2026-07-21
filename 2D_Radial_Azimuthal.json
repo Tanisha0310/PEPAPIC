@@ -17,14 +17,15 @@
   },
   "External_fields": [
     {
-      "name": "bfx",
-      "field_value": 0.02
+       "name": "bfy",
+      "field_path": "./test/input/Gaussian_Brad.txt"
     },
     {
       "name": "efz",
       "field_value": 10000.0
     }
   ],
+  
   "Poisson_solver": {
     "solver_type": "HYPRE",
     "electric_field_scheme": "momentum_conserving",
